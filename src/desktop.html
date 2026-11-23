@@ -2029,9 +2029,12 @@ function drawWeather(){
     w.classList.toggle("grey", k==="cloud" || k==="fog"); w.classList.toggle("wet", k==="rain" || k==="snow" || k==="storm");
   });
 }
+let wxRetry;
 async function loadWeather(){
-  try { const r = await fetch(WX_URL); if (r.ok) WX = await r.json(); } catch {}
+  let ok = false;
+  try { const r = await fetch(WX_URL); if (r.ok){ WX = await r.json(); ok = true; } } catch {}
   drawWeather();
+  clearTimeout(wxRetry); if (!ok) wxRetry = setTimeout(loadWeather, 60*1000);   // the api blips sometimes, try again in a minute
 }
 $("#widgets").innerHTML = ["photo","clock","cal","weather","rem"].map(k=>WIDGETS[k]()).join("");
 document.addEventListener("click", ev => {
