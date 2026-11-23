@@ -614,6 +614,10 @@ a.wg:hover,button.wg:hover{transform:scale(1.02)}
 #dump.focusing .dz-cap{opacity:1}
 .dz-cap b{display:block;font:700 15px/1.2 var(--font-display)}
 .dz-cap span{font-size:11.5px;opacity:.7}
+/* ===== Book a call: the calendar widget doubles as a booking page ===== */
+.book-embed{flex:1;display:flex;flex-direction:column;background:#fff}
+.book-embed iframe{flex:1;width:100%;border:0;min-height:420px}
+.book-embed a{display:block;padding:9px 14px;font-size:12px;color:#006bff;text-decoration:none;border-top:1px solid #e6e8ee}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -672,7 +676,8 @@ const PROFILE = {
     instagram: "https://www.instagram.com/dwk.z",
     github: "https://github.com/dkhedekar79",
     x: "https://x.com/daiwikbuilds",
-    email: "daiwik@pythe.app"
+    email: "daiwik@pythe.app",
+    book: "https://calendly.com/dskhedekar7/30min"
   }
 };
 
@@ -1916,6 +1921,22 @@ function openDump(fromEl){
   };
   whirl(); DZ.raf = requestAnimationFrame(frame);
   $(".dz-x", o).focus({ preventScroll:true });
+}
+
+/* ============ Book a call (calendly) ============ */
+function bookUrl(date, embed){
+  const q = new URLSearchParams({ hide_gdpr_banner:"1" });
+  if (embed){ q.set("embed_domain", location.hostname || "daiwikkhedekar.me"); q.set("embed_type", "Inline"); }
+  if (date){ q.set("month", date.slice(0,7)); q.set("date", date); }
+  return `${PROFILE.links.book}?${q}`;
+}
+function openBooking(date, origin){
+  if (isMobile()) return void window.open(bookUrl(date), "_blank", "noopener");
+  const W = createWin({ id:"book", title:"Book a call with dk", app:"Calendly", w:760, h:640, origin });
+  const src = bookUrl(date, true);
+  if (W.built){ const f = $("iframe", W.body); if (f.dataset.src !== src){ f.src = src; f.dataset.src = src; } return; }
+  W.built = true;
+  W.body.innerHTML = `<div class="book-embed"><iframe src="${src}" data-src="${src}" title="Book a 30 minute call with Daiwik" loading="lazy"></iframe><a href="${bookUrl(date)}" target="_blank" rel="noopener">Open in Calendly ↗</a></div>`;
 }
 
 /* ============ Widgets ============ */
