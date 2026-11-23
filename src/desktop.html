@@ -159,7 +159,7 @@ a.wg:hover,button.wg:hover{transform:scale(1.025)}
 .wg-rem li.done span{color:#8e8e93}
 .wg-rem li span{flex:1;min-width:0}
 .wg-rem em{font-style:normal;font-size:10px;font-weight:600;color:#ff9500;background:rgba(255,149,0,.13);padding:2px 6px;border-radius:6px;flex:none}
-@media (max-height:820px){#widgets .wg-cal,#widgets .wg-pythe{display:none}}
+@media (max-height:960px){#widgets .wg-pythe{display:none}}
 .pyico{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(#fff,#eceff4);border-radius:22%;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12)}
 .pyico img{width:82%;height:82%;object-fit:contain}
 #spot li .mi .pyico{width:24px;height:24px}
@@ -2031,7 +2031,7 @@ async function loadWeather(){
   try { const r = await fetch(WX_URL); if (r.ok) WX = await r.json(); } catch {}
   drawWeather();
 }
-$("#widgets").innerHTML = ["photo","clock","cal","pythe","weather","rem"].map(k=>WIDGETS[k]()).join("");
+$("#widgets").innerHTML = ["photo","clock","cal","weather","rem"].map(k=>WIDGETS[k]()).join("");
 document.addEventListener("click", ev => {
   const bk = ev.target.closest("[data-book]");
   if (bk) return openBooking(bk.dataset.book, bk);
@@ -2184,7 +2184,7 @@ function buildMobile(){
     `<a class="m-app" href="${PROFILE.links.github}" target="_blank" rel="noopener"><span class="mi">${SVG.github}</span><span>GitHub</span></a>`,
     `<button class="m-app" data-desk="3"><span class="mi">${SVG.mail}</span><span>Contact</span></button>`
   ];
-  grid.innerHTML = WIDGETS.photo() + WIDGETS.cal() + WIDGETS.weather() + WIDGETS.rem() + WIDGETS.music() + apps.join("") + WIDGETS.clock() + WIDGETS.pythe();
+  grid.innerHTML = WIDGETS.photo() + WIDGETS.clock() + WIDGETS.cal() + WIDGETS.weather() + WIDGETS.rem() + WIDGETS.music() + apps.join("") + WIDGETS.pythe();
   $("#mDock").innerHTML = [["Pythe",SVG.pythe,"pythe"],["LinkedIn",SVG.linkedin,"linkedin"],["Instagram",SVG.instagram,"instagram"],["X",SVG.x,"x"]]
     .map(([l,ic,k]) => `<a class="m-app" href="${PROFILE.links[k]}" target="_blank" rel="noopener" aria-label="${l}"><span class="mi">${ic}</span></a>`).join("");
   $("#mHello").textContent = new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
@@ -2248,7 +2248,7 @@ function applyMode(){ document.body.classList.toggle("mobile", isMobile()); if (
 buildMobile();
 MOBILE_Q.addEventListener ? MOBILE_Q.addEventListener("change", applyMode) : MOBILE_Q.addListener(applyMode);
 applyMode();
-$("#widgets").insertAdjacentHTML("beforeend", WIDGETS.music()); drawMusic();
+$("#widgets").insertAdjacentHTML("beforeend", WIDGETS.music() + WIDGETS.pythe()); drawMusic();
 loadWeather(); setInterval(loadWeather, 15*60*1000);
 tick(); setInterval(tick, 1000);
 
