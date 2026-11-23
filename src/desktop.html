@@ -1155,6 +1155,7 @@ then do it all again but bigger
 - **instagram**: [@dwk.z](${PROFILE.links.instagram})
 - **github**: [dkhedekar79](${PROFILE.links.github})
 - **pythe**: [pythe.app](${PROFILE.links.pythe})
+- **book a call**: [30 min with me](${PROFILE.links.book})
 
 cold emails welcome. i send enough of them
 
@@ -1713,7 +1714,7 @@ renderMinis();
 
 /* ============ Menus ============ */
 const MENUS = {
-  apple: () => [["About This Site", ()=>openAbout()],0,["Open Terminal", ()=>openTerminal()],["Spotlight Search", ()=>openSpot(), "⌘K"],0,["Contact Me…", ()=>openDoc(DESK_FILES[3])]],
+  apple: () => [["About This Site", ()=>openAbout()],0,["Open Terminal", ()=>openTerminal()],["Spotlight Search", ()=>openSpot(), "⌘K"],0,["Book a Call…", ()=>openBooking()],["Contact Me…", ()=>openDoc(DESK_FILES[3])]],
   app: () => [["About "+($("#appName").textContent), ()=>openAbout()],0,["Hide Windows", ()=>wins.filter(w=>!w.min).forEach(minimizeWin), "⌘H"],["Close All Windows", ()=>[...wins].forEach(closeWin), "⌥⌘W"]],
   file: () => [["New Finder Window", ()=>openFinder("desktop", null), "⌘N"],["Open README", ()=>openDoc(DESK_FILES[0]), "⌘O"],0,["Close Window", ()=>{ const w = topWin(); w && closeWin(w); }, "⌘W"]],
   view: () => [["Clean Up Desktop", cleanUp],["Show Widgets", ()=>{ const w=$("#widgets"); w.hidden=!w.hidden; }]],
@@ -1767,6 +1768,7 @@ const spotIndex = () => [
   ...Object.values(FOLDERS).flatMap(F => F.files.filter(f => !isSub(f)).map(f => ({ name:f.name, kind:F.name, icon:SVG.mdfile(24), go:()=>openDoc(f), text:mdOf(f) }))),
   ...DOCK.filter(d=>d.href).map(d => ({ name:d.label, kind:"Link", icon:d.icon, go:()=>{ const a = el("a"); a.href=d.href(); a.target="_blank"; a.rel="noopener"; a.click(); } })),
   { name:"Terminal", kind:"App", icon:SVG.terminal, go:()=>openTerminal() },
+  { name:"Book a call", kind:"Calendly", icon:SVG.mail, go:()=>openBooking(), text:"book a 30 minute call meeting calendly" },
   { name:"Spotify: "+MUSIC.name, kind:"Music", icon:SVG.finder, go:()=>openMusic() },
   { name:"About This Site", kind:"App", icon:SVG.finder, go:()=>openAbout() }
 ];
