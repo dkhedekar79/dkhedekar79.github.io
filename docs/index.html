@@ -2615,16 +2615,19 @@ const hintEl = $("#hint"), hintSvg = $("#hintsvg"), hintNotch = $("#hintnotch");
 try { localStorage.removeItem("dk-hint-done"); } catch {}   // older versions hid it for good; it now always shows
 function hintTargets(){
   const cv = desktopItems.find(i => i.kind === "pdf"), design = desktopItems.find(i => i.key === "design");
-  return [cv, design].filter(Boolean).map(i => i.el.querySelector(".art"));
+  return [[cv, "left"], [design, "right"]].filter(([i]) => i).map(([i, side]) => [i.el.querySelector(".art"), side]);   // the design arrow comes in from the right
 }
 function drawHint(){
   if (!hintEl.isConnected) return;
   let svg = "";
-  hintTargets().forEach((art, k) => {
+  hintTargets().forEach(([art, side]) => {
     const r = art.getBoundingClientRect(); if (!r.width) return;
-    const ex = r.left - 6, ey = r.top + r.height * .5;             // tip: just left of the icon
-    const sx = ex - 64, sy = ey + 34;                               // tail: close by, down and to the left
-    const mx = ex - 46, my = ey + 2;                                // curve bows up toward the icon
+    const room = side === "right" ? innerWidth - r.right - 12 : r.left - 12;      // keep the whole arrow on screen
+    if (room < 26) side = side === "right" ? "left" : "right";
+    const dir = side === "right" ? 1 : -1, len = Math.max(30, Math.min(64, side === "right" ? innerWidth - r.right - 12 : r.left - 12));
+    const ex = dir > 0 ? r.right + 6 : r.left - 6, ey = r.top + r.height * .5;     // tip: just beside the icon
+    const sx = ex + dir * len, sy = ey + 34 * (len / 64);                          // tail: close by, down and out
+    const mx = ex + dir * len * .72, my = ey + 2;                                  // curve bows up toward the icon
     const ang = Math.atan2(ey - my, ex - mx), L = 10;
     const h1 = [ex - L * Math.cos(ang - .55), ey - L * Math.sin(ang - .55)], h2 = [ex - L * Math.cos(ang + .55), ey - L * Math.sin(ang + .55)];
     svg += `<path d="M${sx} ${sy} Q${mx} ${my} ${ex} ${ey}"/><path class="head" d="M${h1[0]} ${h1[1]} L${ex} ${ey} L${h2[0]} ${h2[1]}"/>`;
