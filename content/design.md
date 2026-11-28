@@ -184,7 +184,7 @@ lessons, flashcards, papers, glossary, leaderboard. a swiss army knife. every to
 
 ![T-SkiLL poster: two lessons and a brew](/img/design/tskill-two-lessons-and-a-brew.jpg)
 
-the daily goal in the app is two lessons. so its a mug of tea and a serif. revision that feels like a break
+the daily goal in the app is two lessons. a mug of tea, the line split either side of it. revision that feels like a break
 
 ## so i built one.
 <div class="meta">t-skill · the free revision app built for t levels</div>
@@ -198,7 +198,7 @@ searched for t level notes, found the old course and gcse. written in chalk on a
 
 ![Agent Relay poster: copy paste, relay](/img/design/agent-relay-copy-paste-relay.jpg)
 
-copy and paste struck out in typewriter type, old scissors underneath. agent relay lets your agents talk directly. no more cutting and pasting
+copy and paste struck out top right, old scissors cutting across the middle. agent relay lets your agents talk directly. no more cutting and pasting
 
 ## message delivered.
 <div class="meta">agent relay · stop copy/pasting between your agents</div>
@@ -219,14 +219,14 @@ no photo. copy paste copy paste until it fades out. then one line in a blue bloc
 
 ![Audora poster: take a listen](/img/design/audora-take-a-listen.jpg)
 
-a gramophone in navy and cream duotone. their own line, set in didot. listen gets the yellow
+a gramophone in navy and cream duotone. their own line. listen runs right across the bottom in yellow
 
 ## full cast.
 <div class="meta">audora · phenomenal audiobooks</div>
 
 ![Audora poster: full cast](/img/design/audora-full-cast.jpg)
 
-a theatre curtain, just before it opens. audora audiobooks are performed by a full cast, not read. bodoni, yellow, centred
+a theatre curtain, just before it opens. audora audiobooks are performed by a full cast, not read. full cast sits on the curtain in yellow
 
 ## hold it to your ear.
 <div class="meta">audora · phenomenal audiobooks</div>
