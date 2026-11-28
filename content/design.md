@@ -1,6 +1,6 @@
 ---
 title: Design portfolio, Daiwik Khedekar
-description: Posters and brand design by Daiwik Khedekar for Black Box, Loops, Pythe, Railway, Lantern, Sona8, Archal, Litmus, Meteoric, Veeza, Covera, Quivly, Caution and Hop Aero. Graphic designer for companies since 14.
+description: Posters and brand design by Daiwik Khedekar for Black Box, Loops, Pythe, Railway, Lantern, Sona8, Archal, Litmus, Meteoric, Veeza, Covera, Quivly, Caution, Hop Aero, Roma, Ryhla, Tire Swing, T-SkiLL, Agent Relay and Audora. Graphic designer for companies since 14.
 slug: design
 image: img/design/black-box-try-cutting-a-link.jpg
 ---
@@ -108,5 +108,131 @@ caution is hosting for software you cant afford to have hacked. a bridge so cove
 ![Hop Aero poster: overnight shipping](/img/design/hop-aero-overnight-shipping.jpg)
 
 hop aero does rocket cargo delivery to contested environments. overnight shipping, but its a rocket. the fire is the only thing in colour
+
+## plays itself.
+<div class="meta">roma · the to-do list for your ai agents</div>
+
+![Roma poster: plays itself](/img/design/roma-plays-itself.jpg)
+
+roma is a to-do list your ai agents actually do. so: a player piano. the keys go down on their own. you just pick the song
+
+## all roads.
+<div class="meta">roma · the to-do list for your ai agents</div>
+
+![Roma poster: all roads](/img/design/roma-all-roads.jpg)
+
+the via appia, the road the romans built to get to rome. every task from every app ends up in one list. all roads lead to roma
+
+## built in a day.
+<div class="meta">roma · the to-do list for your ai agents</div>
+
+![Roma poster: built in a day](/img/design/roma-built-in-a-day.jpg)
+
+rome wasnt built in a day. your to-do list can be. the colosseum from below, flipping the old line round
+
+## measure twice.
+<div class="meta">ryhla · distribution grid models for interconnection</div>
+
+![Ryhla poster: measure twice](/img/design/ryhla-measure-twice.jpg)
+
+ryhla models every grid feeder before developers file to connect. measure twice, cut once. a vintage tape measure says it without a diagram
+
+## room for one more?
+<div class="meta">ryhla · distribution grid models for interconnection</div>
+
+![Ryhla poster: room for one more?](/img/design/ryhla-room-for-one-more.jpg)
+
+one plug in, the other sockets free. thats grid capacity. ryhla tells you where theres room before you plug in
+
+## whats on this line?
+<div class="meta">ryhla · distribution grid models for interconnection</div>
+
+![Ryhla poster: what's on this line?](/img/design/ryhla-whats-on-this-line.jpg)
+
+transformers on a power pole. their site calls the grid a black box. the question is the product. ryhla answers it for every feeder
+
+## same time next year.
+<div class="meta">tire swing · ai compliance for affordable housing</div>
+
+![Tire Swing poster: same time next year](/img/design/tire-swing-same-time-next-year.jpg)
+
+income certifications come back every year, like a swing. an empty swing, mid-air. it always comes back round
+
+## ask why.
+<div class="meta">tire swing · ai compliance for affordable housing</div>
+
+![Tire Swing poster: ask why](/img/design/tire-swing-ask-why.jpg)
+
+an old refused, return to sender stamp. tire swing tells you why a file failed instead of just stamping it
+
+## read from the page.
+<div class="meta">tire swing · ai compliance for affordable housing</div>
+
+![Tire Swing poster: read from the page](/img/design/tire-swing-read-from-the-page.jpg)
+
+a silver magnifying glass on white. their line is every amount, read from the page. so the poster is the reading
+
+## all in one place.
+<div class="meta">t-skill · the free revision app built for t levels</div>
+
+![T-SkiLL poster: all in one place](/img/design/tskill-all-in-one-place.jpg)
+
+lessons, flashcards, papers, glossary, leaderboard. a swiss army knife. every tool in one thing. the purple one is the word that matters
+
+## two lessons and a brew.
+<div class="meta">t-skill · the free revision app built for t levels</div>
+
+![T-SkiLL poster: two lessons and a brew](/img/design/tskill-two-lessons-and-a-brew.jpg)
+
+the daily goal in the app is two lessons. so its a mug of tea and a serif. revision that feels like a break
+
+## so i built one.
+<div class="meta">t-skill · the free revision app built for t levels</div>
+
+![T-SkiLL poster: so I built one](/img/design/tskill-so-i-built-one.jpg)
+
+searched for t level notes, found the old course and gcse. written in chalk on a real school slate. one is underlined in purple
+
+## relay.
+<div class="meta">agent relay · stop copy/pasting between your agents</div>
+
+![Agent Relay poster: copy paste, relay](/img/design/agent-relay-copy-paste-relay.jpg)
+
+copy and paste struck out in typewriter type, old scissors underneath. agent relay lets your agents talk directly. no more cutting and pasting
+
+## message delivered.
+<div class="meta">agent relay · stop copy/pasting between your agents</div>
+
+![Agent Relay poster: message delivered](/img/design/agent-relay-message-delivered.jpg)
+
+a carrier pigeon, close up behind the wire. your agents message each other. no carrier needed. big condensed caps, blue on the second line
+
+## let them talk.
+<div class="meta">agent relay · stop copy/pasting between your agents</div>
+
+![Agent Relay poster: let them talk](/img/design/agent-relay-let-them-talk.jpg)
+
+no photo. copy paste copy paste until it fades out. then one line in a blue block. the whole product in type
+
+## take a listen.
+<div class="meta">audora · phenomenal audiobooks</div>
+
+![Audora poster: take a listen](/img/design/audora-take-a-listen.jpg)
+
+a gramophone in navy and cream duotone. their own line, set in didot. listen gets the yellow
+
+## full cast.
+<div class="meta">audora · phenomenal audiobooks</div>
+
+![Audora poster: full cast](/img/design/audora-full-cast.jpg)
+
+a theatre curtain, just before it opens. audora audiobooks are performed by a full cast, not read. bodoni, yellow, centred
+
+## hold it to your ear.
+<div class="meta">audora · phenomenal audiobooks</div>
+
+![Audora poster: hold it to your ear](/img/design/audora-hold-it-to-your-ear.jpg)
+
+a shell on wet sand. hold it to your ear and you hear the sea. stories you hear the world in. ear sits in a yellow block
 
 -dk
