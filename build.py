@@ -259,6 +259,177 @@ def page(title, desc, path, image, ld, body, kind="profile"):
 """
 
 
+# ---------- design wall ----------
+def design_items(body):
+    """Split content/design.md into poster entries: title, meta, img, alt, text."""
+    items = []
+    for chunk in re.split(r"^## ", body, flags=re.M)[1:]:
+        lines = chunk.strip().split("\n")
+        it = {"title": lines[0].strip(), "meta": "", "img": "", "alt": "", "text": []}
+        for l in lines[1:]:
+            if m := re.match(r'^<div class="meta">(.*)</div>$', l):
+                it["meta"] = m[1]
+            elif m := re.match(r"^!\[([^\]]*)\]\(([^)\s]+)\)", l):
+                it["alt"], it["img"] = m[1], m[2]
+            elif l.strip() and l.strip() != "-dk":
+                it["text"].append(l.strip())
+        it["text"] = " ".join(it["text"])
+        it["id"] = pathlib.Path(it["img"]).stem
+        thumb = OUT / "img" / "design" / "thumb" / (it["id"] + ".jpg")
+        it["thumb"] = f"/img/design/thumb/{it['id']}.jpg" if thumb.exists() else it["img"]
+        items.append(it)
+    return items
+
+
+WALL_CSS = """<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#141416;color:#ececf0;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#wall{position:fixed;inset:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+background:radial-gradient(ellipse at center,#1d1d21 0%,#141416 70%)}
+#wall.drag{cursor:grabbing}
+.tile{position:absolute;left:0;top:0;border-radius:10px;overflow:hidden;background:#222226;will-change:transform;
+box-shadow:0 0 0 1px rgba(255,255,255,.06),0 14px 40px rgba(0,0,0,.45);transition:box-shadow .2s}
+.tile img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .4s}
+.tile img.in{opacity:1}
+.tile:hover{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 18px 50px rgba(0,0,0,.6)}
+.hud{position:fixed;z-index:5;display:flex;gap:6px;align-items:center;font:500 11px/1 "SF Mono",ui-monospace,Menlo,monospace;
+letter-spacing:.08em;text-transform:uppercase;color:#b9b9c2}
+.hud>*{background:rgba(20,20,22,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);
+border-radius:6px;padding:9px 11px}
+.hud button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer}
+.hud button:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.hud a{color:inherit;text-decoration:none}.hud a:hover,.hud a[aria-current]{color:#fff}
+#tl{top:16px;left:16px}#tr{top:16px;right:16px}#bl{bottom:16px;left:16px}
+#bl nav{display:flex;gap:14px;flex-wrap:wrap}
+#lb{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;gap:40px;padding:40px;
+background:rgba(10,10,12,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#lb.open{display:flex}
+#lb img{max-height:calc(100vh - 80px);max-width:min(62vw,640px);border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+#lb .info{max-width:340px}
+#lb h2{font:700 30px/1.1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+#lb .meta{font:500 11px/1.5 "SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#8d8d97;margin:0 0 16px}
+#lb p{font-size:15px;line-height:1.6;color:#cfcfd6;margin:0 0 22px}
+#lb .nav{display:flex;gap:6px}
+#lb .nav button,#lb .x{font:500 11px "SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#cfcfd6;
+background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:9px 12px;cursor:pointer}
+#lb .nav button:hover,#lb .x:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+#lb .x{position:absolute;top:16px;right:16px}
+@media (max-width:760px){#lb{flex-direction:column;gap:18px;padding:60px 18px 24px;overflow:auto;justify-content:flex-start}
+#lb img{max-width:100%;max-height:62vh}#lb .info{max-width:none}#tr .zoom{display:none}}
+@media (prefers-reduced-motion:reduce){.tile img{transition:none}}
+</style>"""
+
+WALL_JS = r"""<script>
+(() => {
+const ITEMS = JSON.parse(document.getElementById('posters').textContent);
+const wall = document.getElementById('wall'), lb = document.getElementById('lb');
+const N = ITEMS.length, COLS = Math.max(4, Math.ceil(Math.sqrt(N * 1.6))), ROWS = Math.ceil(N / COLS);
+// spread each company's posters apart: round-robin by company, then lay out row by row
+const groups = {}; ITEMS.forEach((it, i) => (groups[it.co] = groups[it.co] || []).push(i));
+const order = []; const gs = Object.values(groups);
+for (let k = 0; order.length < N; k++) gs.forEach(g => { if (g[k] !== undefined) order.push(g[k]); });
+const cell = (c, r) => order[(((r % ROWS) + ROWS) % ROWS) * COLS + (((c % COLS) + COLS) % COLS)] ?? order[((c * 7 + r * 3) % N + N) % N];
+let zoom = innerWidth < 760 ? 0.62 : 1, W, H, GX, GY;
+const size = () => { W = 236 * zoom; H = W * 1.25; GX = W + 34 * zoom; GY = H + 34 * zoom; };
+size();
+let px = innerWidth / 2 - GX * 1.5, py = innerHeight / 2 - GY, vx = 0, vy = 0, tiles = [], down = null, moved = 0;
+function grid() {
+  const need = (Math.ceil(innerWidth / GX) + 3) * (Math.ceil(innerHeight / GY) + 3);
+  while (tiles.length < need) { const d = document.createElement('div'); d.className = 'tile'; const im = new Image(); im.alt = ''; im.decoding = 'async';
+    im.onload = () => im.classList.add('in'); d.appendChild(im); wall.appendChild(d); tiles.push({ d, im, k: -1 }); }
+  while (tiles.length > need) tiles.pop().d.remove();
+}
+function draw() {
+  const c0 = Math.floor(-px / GX) - 1, r0 = Math.floor(-py / GY) - 1, cols = Math.ceil(innerWidth / GX) + 3;
+  tiles.forEach((t, n) => {
+    const c = c0 + (n % cols), r = r0 + Math.floor(n / cols), k = cell(c, r), it = ITEMS[k];
+    const off = (((c % 2) + 2) % 2) * GY * 0.42;   // staggered columns
+    t.d.style.width = W + 'px'; t.d.style.height = H + 'px';
+    t.d.style.transform = `translate3d(${c * GX + px}px,${r * GY + py + off}px,0)`;
+    t.d.dataset.k = k;
+    if (t.k !== k) { t.k = k; t.im.classList.remove('in'); t.im.src = it.thumb; t.d.title = it.title; }
+  });
+}
+function tick() {
+  if (!down && (Math.abs(vx) > 0.05 || Math.abs(vy) > 0.05)) { px += vx; py += vy; vx *= 0.94; vy *= 0.94; draw(); }
+  requestAnimationFrame(tick);
+}
+wall.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: e.timeStamp }; moved = 0; vx = vy = 0; wall.setPointerCapture(e.pointerId); wall.classList.add('drag'); });
+wall.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y;
+  moved += Math.abs(dx) + Math.abs(dy); px += dx; py += dy; vx = dx; vy = dy; down.x = e.clientX; down.y = e.clientY; draw(); });
+const up = e => { if (!down) return; wall.classList.remove('drag');
+  if (moved < 6) { const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('.tile'); if (el) open(+el.dataset.k); vx = vy = 0; }
+  down = null; };
+wall.addEventListener('pointerup', up); wall.addEventListener('pointercancel', up);
+wall.addEventListener('wheel', e => { e.preventDefault();
+  if (e.ctrlKey) { setZoom(zoom * (e.deltaY < 0 ? 1.08 : 0.93), e.clientX, e.clientY); return; }
+  px -= e.deltaX; py -= e.deltaY; draw(); }, { passive: false });
+function setZoom(z, cx = innerWidth / 2, cy = innerHeight / 2) {
+  z = Math.min(2.2, Math.max(0.4, z)); const f = z / zoom; px = cx - (cx - px) * f; py = cy - (cy - py) * f; zoom = z; size(); grid(); draw();
+  document.getElementById('zv').textContent = Math.round(zoom * 100) + '%';
+}
+document.getElementById('zin').onclick = () => setZoom(zoom * 1.2);
+document.getElementById('zout').onclick = () => setZoom(zoom / 1.2);
+document.getElementById('shuffle').onclick = () => { vx = (Math.random() - 0.5) * 90; vy = (Math.random() - 0.5) * 90; };
+// lightbox
+let cur = -1;
+function open(k) { cur = (k + N) % N; const it = ITEMS[cur];
+  lb.querySelector('img').src = it.img; lb.querySelector('img').alt = it.alt; lb.querySelector('h2').textContent = it.title;
+  lb.querySelector('.meta').textContent = it.meta; lb.querySelector('p').textContent = it.text;
+  lb.classList.add('open'); history.replaceState(null, '', '#' + it.id); }
+function close() { lb.classList.remove('open'); cur = -1; history.replaceState(null, '', location.pathname); }
+lb.querySelector('.x').onclick = close;
+lb.addEventListener('click', e => { if (e.target === lb) close(); });
+lb.querySelector('.prev').onclick = () => open(cur - 1); lb.querySelector('.next').onclick = () => open(cur + 1);
+addEventListener('keydown', e => {
+  if (cur >= 0) { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') open(cur + 1); if (e.key === 'ArrowLeft') open(cur - 1); return; }
+  const s = 60, m = { ArrowLeft: [s, 0], ArrowRight: [-s, 0], ArrowUp: [0, s], ArrowDown: [0, -s] }[e.key];
+  if (m) { vx = m[0] / 4; vy = m[1] / 4; px += m[0]; py += m[1]; draw(); }
+  if (e.key === '+' || e.key === '=') setZoom(zoom * 1.2); if (e.key === '-') setZoom(zoom / 1.2);
+});
+addEventListener('resize', () => { grid(); draw(); });
+grid(); draw(); requestAnimationFrame(tick);
+const h = location.hash.slice(1), hi = ITEMS.findIndex(it => it.id === h); if (hi >= 0) open(hi);
+})();
+</script>"""
+
+
+def design_wall(p, graph):
+    items = design_items(p["body"])
+    data = [{"id": it["id"], "title": it["title"], "meta": it["meta"], "img": it["img"], "thumb": it["thumb"],
+             "alt": it["alt"], "text": it["text"], "co": it["meta"].split(" · ")[0]} for it in items]
+    nav = "".join(f'<a href="{href}"{CUR if href == "/design/" else ""}>{label}</a>' for href, label in NAV)
+    crawl = ('<main class="sr-only"><h1>design</h1><p>graphic designer for companies at 14 · posters, brand, motion, web</p>'
+             + "".join(f'<article><h2>{html.escape(it["title"])}</h2><p>{html.escape(it["meta"])}</p>'
+                       f'<img src="{it["img"]}" alt="{html.escape(it["alt"])}" loading="lazy"><p>{html.escape(it["text"])}</p></article>'
+                       for it in items) + "</main>")
+    graph = graph + [{"@type": "ImageGallery", "name": "Design portfolio, Daiwik Khedekar", "url": f"{SITE}/design/",
+                      "creator": {"@id": f"{SITE}/#person"},
+                      "image": [{"@type": "ImageObject", "contentUrl": f"{SITE}{it['img']}", "name": it["title"], "description": it["text"]} for it in items]}]
+    blob = json.dumps(data).replace("</", "<\\/")
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+{head(p["title"], p["description"], "/design/", p["image"], graph)}
+{WALL_CSS}
+</head>
+<body>
+{crawl}
+<div id="wall" aria-hidden="true"></div>
+<div class="hud" id="tl"><span>drag to explore · {len(items)} pieces</span></div>
+<div class="hud" id="tr"><button class="zoom" id="zout" aria-label="Zoom out">−</button><span class="zoom" id="zv">100%</span><button class="zoom" id="zin" aria-label="Zoom in">+</button><button id="shuffle">shuffle</button></div>
+<div class="hud" id="bl"><nav aria-label="Site">{nav}</nav></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Poster"><button class="x">close</button><img alt="">
+<div class="info"><h2></h2><div class="meta"></div><p></p><div class="nav"><button class="prev">← prev</button><button class="next">next →</button></div></div></div>
+<script type="application/json" id="posters">{blob}</script>
+{WALL_JS}
+</body>
+</html>
+"""
+
+
 # ---------- build ----------
 def write(rel, text):
     # cache-bust the wallpaper so browsers and the Pages CDN pick up a changed image
@@ -289,6 +460,9 @@ def build():
                           "name": p["title"], "mainEntity": {"@id": f"{SITE}/#person"},
                           "dateModified": TODAY, "isPartOf": {"@id": f"{SITE}/#website"}})
             kind = "profile"
+        if p["slug"] == "design":
+            write("design/index.html", design_wall(p, graph))
+            continue
         write(f"{p['slug']}/index.html", page(p["title"], p["description"], path, p["image"], graph, md_to_html(p["body"]), kind))
 
     cards = "".join(f'<li><a href="/{p["slug"]}/"><b>{html.escape(p["title"].split(",")[0])}</b><span>{html.escape(p["description"])}</span></a></li>' for p in projects)

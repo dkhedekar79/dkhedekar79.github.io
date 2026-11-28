@@ -14,6 +14,7 @@ im daiwik khedekar. 16, ceo of [pythe](https://www.pythe.app), your ai cofounder
 - **cool design stuff**: click the folder and all my posters whirlpool out. drag them, fling them, click one to look closer
 - **the logo**: hover the P in the middle of the wallpaper
 - **music widget**: plays the #1 larping playlist for real through spotify's embed player. play, pause, skip, auto next. signed into spotify = full songs, otherwise 30 sec previews
+- **design wall** (`/design/`): every poster on an endless wall you drag around, zoom, shuffle, and click to open. built from `content/design.md`, thumbs in `docs/img/design/thumb/` (480px, falls back to the full image)
 - **static pages** (`content/`): every page also exists as plain html so search engines and ai models can read it
 - **seo, geo, aeo, llmo**: schema.org person, organization, faq and breadcrumb data, a sitemap, robots.txt that welcomes ai crawlers, `llms.txt` and `llms-full.txt`
 
