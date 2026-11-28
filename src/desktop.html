@@ -580,9 +580,9 @@ a.wg:hover,button.wg:hover{transform:scale(1.02)}
 .icon .label{font-size:10.5px;max-width:74px}
 .tagdot{top:40px;right:16px;width:7px;height:7px}
 /* ===== friendly notch over the dock + arrows to the cv and the design folder ===== */
-#hint{position:fixed;inset:0;z-index:7900;pointer-events:none;opacity:0;transition:opacity .6s ease}
-#hint.on{opacity:1}#hint.off{opacity:0}
-#hint .notch{position:fixed;left:50%;bottom:calc(max(6px,env(safe-area-inset-bottom,0px)) + 78px);transform:translateX(-50%);pointer-events:auto;cursor:pointer;
+#hint{position:fixed;inset:0;z-index:7900;pointer-events:none;opacity:0;transition:opacity .4s ease}
+#hint.on{opacity:1}#hint.on.off{opacity:0}
+#hint .notch{position:fixed;left:50%;bottom:calc(max(6px,env(safe-area-inset-bottom,0px)) + 78px);transform:translateX(-50%);pointer-events:none;
   padding:9px 16px 10px;border-radius:16px;background:#fff;color:#16181d;font:650 13px/1.2 var(--font-display);white-space:nowrap;letter-spacing:-.005em;
   box-shadow:0 8px 24px rgba(8,20,50,.28),0 0 0 .5px rgba(0,0,0,.08);animation:hintBob 2.6s ease-in-out infinite}
 #hint .notch::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:2px;
@@ -2578,34 +2578,39 @@ function spinLogo(node){
 }
 spinLogo(wpLogo);
 
-/* ============ friendly notch over the dock, with arrows to the cv and the design folder ============ */
+/* ============ friendly notch over the dock, with arrows right beside the cv and the design folder ============ */
 const hintEl = $("#hint"), hintSvg = $("#hintsvg"), hintNotch = $("#hintnotch");
-let hintGone = false; try { hintGone = localStorage.getItem("dk-hint-done") === "1"; } catch {}
+try { localStorage.removeItem("dk-hint-done"); } catch {}   // older versions hid it for good; it now always shows
 function hintTargets(){
   const cv = desktopItems.find(i => i.kind === "pdf"), design = desktopItems.find(i => i.key === "design");
   return [cv, design].filter(Boolean).map(i => i.el.querySelector(".art"));
 }
 function drawHint(){
-  if (hintGone || !hintEl) return;
-  const nb = hintNotch.getBoundingClientRect(); let svg = "";
+  if (!hintEl.isConnected) return;
+  let svg = "";
   hintTargets().forEach((art, k) => {
     const r = art.getBoundingClientRect(); if (!r.width) return;
-    const sx = nb.left + nb.width * (k ? 0.82 : 0.68), sy = nb.top + 4;           // leave from the top of the notch
-    const ex = r.left + r.width / 2 + (sx < r.left ? -r.width * .62 : r.width * .62), ey = r.top + r.height * (.72);
-    const dx = ex - sx, dy = ey - sy, mx = sx + dx * .25, my = ey + Math.abs(dy) * .15 + 40 * (k ? 1 : -.2);  // bow the curve
-    const ang = Math.atan2(ey - my, ex - mx), L = 11;
-    const h1 = [ex - L * Math.cos(ang - .5), ey - L * Math.sin(ang - .5)], h2 = [ex - L * Math.cos(ang + .5), ey - L * Math.sin(ang + .5)];
+    const ex = r.left - 6, ey = r.top + r.height * .5;             // tip: just left of the icon
+    const sx = ex - 64, sy = ey + 34;                               // tail: close by, down and to the left
+    const mx = ex - 46, my = ey + 2;                                // curve bows up toward the icon
+    const ang = Math.atan2(ey - my, ex - mx), L = 10;
+    const h1 = [ex - L * Math.cos(ang - .55), ey - L * Math.sin(ang - .55)], h2 = [ex - L * Math.cos(ang + .55), ey - L * Math.sin(ang + .55)];
     svg += `<path d="M${sx} ${sy} Q${mx} ${my} ${ex} ${ey}"/><path class="head" d="M${h1[0]} ${h1[1]} L${ex} ${ey} L${h2[0]} ${h2[1]}"/>`;
   });
   hintSvg.innerHTML = svg;
 }
-function hideHint(){ if (hintGone) return; hintGone = true; try { localStorage.setItem("dk-hint-done", "1"); } catch {} hintEl.classList.remove("on"); hintEl.classList.add("off"); setTimeout(() => hintEl.remove(), 700); }
+function syncHint(){ hintEl.classList.toggle("off", wins.some(w => !w.min) || !!document.querySelector("#dump, #spot")); }
 if (isMobile()) hintEl.remove();
 else {
-  setTimeout(() => { if (hintGone) return hintEl.remove(); drawHint(); hintEl.classList.add("on"); }, 1800);
-  addEventListener("resize", drawHint); addEventListener("pointerup", () => setTimeout(drawHint, 30));
-  hintNotch.addEventListener("click", hideHint);
+  setTimeout(() => { drawHint(); hintEl.classList.add("on"); }, 1200);
+  addEventListener("resize", drawHint);
+  addEventListener("pointermove", e => { if (e.buttons) drawHint(); });
+  addEventListener("pointerup", () => setTimeout(drawHint, 30));
+  new MutationObserver(syncHint).observe(document.querySelector("#windows"), { childList: true, attributes: true, subtree: true, attributeFilter: ["class"] });
+  setInterval(syncHint, 400);
+  syncHint();
 }
+function hideHint(){}
 
 /* ============ Welcome notification ============ */
 if (!isMobile()) setTimeout(() => {
