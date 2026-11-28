@@ -667,7 +667,7 @@ a.wg:hover,button.wg:hover{transform:scale(1.02)}
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
 </head>
 <body>
-<main class="sr-only"><h1>Daiwik Khedekar</h1><p>Daiwik Khedekar is a 16-year-old founder from the UK and the CEO of Pythe, an AI cofounder with a team of AI agents that research, write, build and ship a startup&#x27;s work. He started his first company, the clothing brand Krzna LDN, at 13, worked as a graphic designer for companies at 14, and has also built Black Box, Trackviso and Creddr.</p><nav aria-label="Pages"><ul><li><a href="/about/">about</a></li><li><a href="/projects/">projects</a></li><li><a href="/design/">design</a></li><li><a href="/skills/">skills</a></li><li><a href="/now/">now</a></li><li><a href="/faq/">faq</a></li><li><a href="/contact/">contact</a></li></ul></nav></main>
+<main class="sr-only"><h1>Daiwik Khedekar</h1><p>Daiwik Khedekar is a 16-year-old founder from the UK and the CEO of Pythe, an AI cofounder with a team of AI agents that research, write, build and ship a startup&#x27;s work. He started his first company, the clothing brand Krzna LDN, at 13, worked as a graphic designer for companies at 14, and has also built Black Box, Trackviso and Creddr.</p><nav aria-label="Pages"><ul><li><a href="/about/">about</a></li><li><a href="/projects/">projects</a></li><li><a href="/design/">design</a></li><li><a href="/cv/">cv</a></li><li><a href="/skills/">skills</a></li><li><a href="/now/">now</a></li><li><a href="/faq/">faq</a></li><li><a href="/contact/">contact</a></li></ul></nav></main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="gFolderBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eb6f2"/><stop offset="1" stop-color="#2f8fdc"/></linearGradient>
@@ -1371,6 +1371,32 @@ then do it all again but bigger
 
 cold emails welcome. i send enough of them
 
+-dk` },
+  { name: "cv.md", md: () => `# cv
+<div class="meta">london / manchester · [download the pdf](cv/Daiwik-Khedekar-CV.pdf) · [full cv page](/cv/)</div>
+
+## experience
+- **head of growth**, prettiflow · mar 2026 – now
+- **head of business development, finance division**, project enlight · jan 2026 – now
+- **founder & ceo**, creddr · dec 2025 – now
+- **co-founder**, pythe
+- **founder & ceo**, trackviso · aug 2025 – now
+- **finance analyst (virtual work experience)**, barclays uk · jul 2025
+- **founder**, krzna ldn · aug 2023 – apr 2025
+
+## education
+- gcses, predicted all grade 9 · 2024 – 2026
+- maths, english lang, english lit, biology, chemistry, physics, economics, french, geography, latin
+
+## maths
+- ukmt gold: junior challenge, intermediate challenge, intermediate kangaroo
+- ukmt merit: junior olympiad
+- invite-only university maths circles, weekly for 3 years
+
+## skills
+- business, product, marketing, finance
+- english (native), french (a2), german (beginner)
+
 -dk` }
 ];
 
@@ -1926,7 +1952,7 @@ renderMinis();
 
 /* ============ Menus ============ */
 const MENUS = {
-  apple: () => [["About This Site", ()=>openAbout()],0,["Open Terminal", ()=>openTerminal()],["Spotlight Search", ()=>openSpot(), "⌘K"],0,["Book a Call…", ()=>openBooking()],["Contact Me…", ()=>openDoc(DESK_FILES[3])]],
+  apple: () => [["About This Site", ()=>openAbout()],0,["Open Terminal", ()=>openTerminal()],["Spotlight Search", ()=>openSpot(), "⌘K"],0,["Book a Call…", ()=>openBooking()],["Contact Me…", ()=>openDoc(DESK_FILES[3])],["Download CV", ()=>window.open("/cv/Daiwik-Khedekar-CV.pdf","_blank")]],
   app: () => [["About "+($("#appName").textContent), ()=>openAbout()],0,["Hide Windows", ()=>wins.filter(w=>!w.min).forEach(minimizeWin), "⌘H"],["Close All Windows", ()=>[...wins].forEach(closeWin), "⌥⌘W"]],
   file: () => [["New Finder Window", ()=>openFinder("desktop", null), "⌘N"],["Open README", ()=>openDoc(DESK_FILES[0]), "⌘O"],0,["Close Window", ()=>{ const w = topWin(); w && closeWin(w); }, "⌘W"]],
   view: () => [["Clean Up Desktop", cleanUp],["Show Widgets", ()=>{ const w=$("#widgets"); w.hidden=!w.hidden; }]],
