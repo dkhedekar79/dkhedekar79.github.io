@@ -189,8 +189,12 @@ body.mobile #desktop,body.mobile #menubar,body.mobile #dockwrap,body.mobile #win
 .m-md b{position:absolute;right:12%;bottom:12%;font:800 10px/1 var(--font);color:#fff;background:#4b5563;border-radius:4px;padding:3px 4px}
 .m-thumb{background:#fff center/cover no-repeat}
 .m-dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:min(400px,calc(100vw - 24px));height:88px;border-radius:34px;
-  display:grid;grid-template-columns:repeat(4,1fr);place-items:center;padding:0 14px;background:rgba(255,255,255,.3);backdrop-filter:blur(30px) saturate(1.8);-webkit-backdrop-filter:blur(30px) saturate(1.8);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.5)}
-.m-dock .m-app .mi{width:62px}
+  display:grid;grid-template-columns:repeat(6,1fr);place-items:center;padding:0 8px;background:rgba(255,255,255,.3);backdrop-filter:blur(30px) saturate(1.8);-webkit-backdrop-filter:blur(30px) saturate(1.8);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.5)}
+.m-dock{z-index:5}
+.m-dock .m-app .mi{width:clamp(38px,calc((100vw - 40px) / 6 - 8px),50px)}
+.m-dock .mcv{display:flex!important;align-items:center;justify-content:center;background:#fff}
+.m-dock .mcv svg{width:58%;height:auto}
+.m-dock .m-fold{padding:11%;gap:6%}
 #mfold{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 20px;background:rgba(30,50,80,.22);backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4)}
 #mfold h2{margin:0;color:#fff;font:700 30px/1.1 var(--font-display);text-shadow:0 1px 8px rgba(0,0,0,.3)}
 #mfold .panel{width:min(340px,100%);border-radius:38px;padding:24px 18px;background:rgba(255,255,255,.32);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px}
@@ -594,6 +598,7 @@ a.wg:hover,button.wg:hover{transform:scale(1.02)}
 #hint path.head{stroke-dasharray:none;animation:none}
 @keyframes hintDash{to{stroke-dashoffset:-26}}
 @keyframes hintBob{50%{transform:translateX(-50%) translateY(-4px)}}
+body.mobile #hint .notch{bottom:calc(env(safe-area-inset-bottom,0px) + 10px + 88px + 30px);font-size:12.5px;padding:8px 14px 9px}
 @media (prefers-reduced-motion:reduce){#hint .notch,#hint path{animation:none}}
 /* ===== Cool Design Stuff: lean, click me, and the dump ===== */
 .icon .clickme{position:absolute;right:calc(100% - 10px);top:6px;padding:4px 9px 5px;border-radius:12px;background:#fff;color:#111;font:700 11px/1 var(--font-display);white-space:nowrap;
@@ -2391,11 +2396,11 @@ function buildMobile(){
     `<button class="m-app" data-desk="3"><span class="mi">${SVG.mail}</span><span>Contact</span></button>`
   ];
   grid.innerHTML = WIDGETS.photo() + WIDGETS.clock() + WIDGETS.cal() + WIDGETS.weather() + WIDGETS.rem() + WIDGETS.music() + apps.join("") + WIDGETS.pythe();
-  $("#mDock").innerHTML = [["Pythe",SVG.pythe,"pythe"],["LinkedIn",SVG.linkedin,"linkedin"],["Instagram",SVG.instagram,"instagram"],["X",SVG.x,"x"]]
+  $("#mDock").innerHTML = `<a class="m-app" href="/cv/Daiwik-Khedekar-CV.pdf" target="_blank" rel="noopener" aria-label="CV"><span class="mi mcv">${SVG.pdffile(40)}</span></a><a class="m-app" href="/design/" aria-label="Cool Design Stuff">${foldIcon("design")}</a>` + [["Pythe",SVG.pythe,"pythe"],["LinkedIn",SVG.linkedin,"linkedin"],["Instagram",SVG.instagram,"instagram"],["X",SVG.x,"x"]]
     .map(([l,ic,k]) => `<a class="m-app" href="${PROFILE.links[k]}" target="_blank" rel="noopener" aria-label="${l}"><span class="mi">${ic}</span></a>`).join("");
   $("#mHello").textContent = new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
   grid.addEventListener("click", ev => {
-    const f = ev.target.closest("[data-fold]"); if (f) return f.dataset.fold === "design" ? openDump(f.querySelector(".mi")) : openMFolder(f.dataset.fold, f.querySelector(".mi"));
+    const f = ev.target.closest("[data-fold]"); if (f) return f.dataset.fold === "design" ? void (location.href = "/design/") : openMFolder(f.dataset.fold, f.querySelector(".mi"));
     const d = ev.target.closest("[data-desk]"); if (d) openSheet(DESK_FILES[+d.dataset.desk]);
   });
 }
@@ -2581,12 +2586,26 @@ spinLogo(wpLogo);
 /* ============ friendly notch over the dock, with arrows right beside the cv and the design folder ============ */
 const hintEl = $("#hint"), hintSvg = $("#hintsvg"), hintNotch = $("#hintnotch");
 try { localStorage.removeItem("dk-hint-done"); } catch {}   // older versions hid it for good; it now always shows
+function drawHintMobile(){
+  const n = hintNotch.getBoundingClientRect(); let svg = "";
+  [...$("#mDock").querySelectorAll(".m-app .mi")].slice(0, 2).forEach((art, i) => {
+    const r = art.getBoundingClientRect(); if (!r.width) return;
+    const ex = r.left + r.width / 2, ey = r.top - 5;                         // tip: just above the icon
+    const sx = Math.max(n.left + 14, Math.min(n.right - 14, ex + (i ? 26 : -4))), sy = n.bottom + 9;   // tail: under the notch
+    const mx = ex + (i ? 6 : -6), my = (sy + ey) / 2 + 6;
+    const ang = Math.atan2(ey - my, ex - mx), L = 9;
+    const h1 = [ex - L * Math.cos(ang - .55), ey - L * Math.sin(ang - .55)], h2 = [ex - L * Math.cos(ang + .55), ey - L * Math.sin(ang + .55)];
+    svg += `<path d="M${sx} ${sy} Q${mx} ${my} ${ex} ${ey}"/><path class="head" d="M${h1[0]} ${h1[1]} L${ex} ${ey} L${h2[0]} ${h2[1]}"/>`;
+  });
+  hintSvg.innerHTML = svg;
+}
 function hintTargets(){
   const cv = desktopItems.find(i => i.kind === "pdf"), design = desktopItems.find(i => i.key === "design");
   return [[cv, "left"], [design, "right"]].filter(([i]) => i).map(([i, side]) => [i.el.querySelector(".art"), side]);   // the design arrow comes in from the right
 }
 function drawHint(){
   if (!hintEl.isConnected) return;
+  if (document.body.classList.contains("mobile")) return drawHintMobile();
   let svg = "";
   hintTargets().forEach(([art, side]) => {
     const r = art.getBoundingClientRect(); if (!r.width) return;
@@ -2602,10 +2621,11 @@ function drawHint(){
   });
   hintSvg.innerHTML = svg;
 }
-function syncHint(){ hintEl.classList.toggle("off", wins.some(w => !w.min) || !!document.querySelector("#dump, #spot")); }
-if (isMobile()) hintEl.remove();
-else {
+function syncHint(){ hintEl.classList.toggle("off", wins.some(w => !w.min) || !!document.querySelector("#dump, #spot, #mfold, #msheet, .msheet")); }
+{
   setTimeout(() => { drawHint(); hintEl.classList.add("on"); }, 1200);
+  if (window.visualViewport) visualViewport.addEventListener("resize", drawHint);
+  MOBILE_Q.addEventListener && MOBILE_Q.addEventListener("change", () => setTimeout(drawHint, 60));
   addEventListener("resize", drawHint);
   addEventListener("pointermove", e => { if (e.buttons) drawHint(); });
   addEventListener("pointerup", () => setTimeout(drawHint, 30));
