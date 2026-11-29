@@ -197,7 +197,13 @@ a.wg:hover,button.wg:hover{transform:scale(1.025)}
 #mobile{display:none;position:fixed;inset:0;flex-direction:column;background:#a9cdf2 url("wallpaper.webp?v=7f74728f") 38% center/cover no-repeat;overflow:hidden;z-index:1}
 body.mobile #mobile{display:flex}
 body.mobile #desktop,body.mobile #menubar,body.mobile #dockwrap,body.mobile #windows,body.mobile #burst,body.mobile #ql,body.mobile .notif,body.mobile #marquee,body.mobile .menu{display:none!important}
-.m-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top,0px) + 28px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 130px) max(20px,env(safe-area-inset-left,0px))}
+.m-scroll{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.m-scroll::-webkit-scrollbar{display:none}
+.m-page{box-sizing:border-box;flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;scrollbar-width:none;padding:calc(env(safe-area-inset-top,0px) + 28px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 190px) max(20px,env(safe-area-inset-left,0px))}
+.m-page::-webkit-scrollbar{display:none}
+.m-dots{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 10px + 88px + 12px);z-index:5;display:flex;justify-content:center;gap:7px;pointer-events:none}
+.m-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .2s,transform .2s}
+.m-dots i.on{background:#fff;transform:scale(1.15)}
 .m-head{max-width:400px;margin:0 auto 18px;color:#fff;text-shadow:0 1px 6px rgba(0,30,70,.35)}
 .m-head small{font:600 14px/1 var(--font);opacity:.9}
 .m-head h1{margin:4px 0 0;font:700 34px/1.05 var(--font-display);letter-spacing:-.02em}
@@ -627,7 +633,7 @@ a.wg:hover,button.wg:hover{transform:scale(1.02)}
 #hint path.head{stroke-dasharray:none;animation:none}
 @keyframes hintDash{to{stroke-dashoffset:-26}}
 @keyframes hintBob{50%{transform:translateX(-50%) translateY(-4px)}}
-body.mobile #hint .notch{bottom:calc(env(safe-area-inset-bottom,0px) + 10px + 88px + 30px);font-size:12.5px;padding:8px 14px 9px}
+body.mobile #hint .notch{bottom:calc(env(safe-area-inset-bottom,0px) + 10px + 88px + 34px);font-size:12.5px;padding:8px 14px 9px}
 @media (prefers-reduced-motion:reduce){#hint .notch,#hint path{animation:none}}
 /* ===== Cool Design Stuff: lean, click me, and the dump ===== */
 .icon .clickme{position:absolute;right:calc(100% - 10px);top:6px;padding:4px 9px 5px;border-radius:12px;background:#fff;color:#111;font:700 11px/1 var(--font-display);white-space:nowrap;
@@ -708,7 +714,7 @@ body.mobile #hint .notch{bottom:calc(env(safe-area-inset-bottom,0px) + 10px + 88
 <div id="burst"></div>
 <div id="windows"></div>
 
-<div id="mobile" aria-label="Home Screen"><div class="m-scroll"><div class="m-head"><small id="mHello"></small><h1>Daiwik Khedekar</h1></div><div class="m-grid" id="mGrid"></div></div><nav class="m-dock" id="mDock" aria-label="Dock"></nav></div>
+<div id="mobile" aria-label="Home Screen"><div class="m-scroll" id="mPages"></div><div class="m-dots" id="mDots"></div><nav class="m-dock" id="mDock" aria-label="Dock"></nav></div>
 
 <header id="menubar">
   <nav class="mb-l">
@@ -2420,18 +2426,25 @@ const fileIcon = f => { const im = firstImg(f); return im ? `<span class="mi m-t
 const shortName = n => n.replace(/\.md$/,"");
 const foldIcon = k => `<span class="mi m-fold">${FOLDERS[k].files.slice(0,9).map(f=>{ const im = isSub(f) ? firstImg(FOLDERS[f.sub].files[0]) : firstImg(f); return `<i${im?` style="background-image:url(${im})"`:""}></i>`; }).join("")}</span>`;
 function buildMobile(){
-  const grid = $("#mGrid");
+  const pages = $("#mPages");
   const apps = [
     ...Object.entries(FOLDERS).filter(([k]) => !nested.has(k)).map(([k,F]) => `<button class="m-app" data-fold="${k}">${foldIcon(k)}<span>${esc(F.name)}</span></button>`),
     ...DESK_FILES.map((f,i) => `<button class="m-app" data-desk="${i}">${fileIcon(f)}<span>${esc(shortName(f.name))}</span></button>`),
     `<a class="m-app" href="${PROFILE.links.github}" target="_blank" rel="noopener"><span class="mi">${SVG.github}</span><span>GitHub</span></a>`,
     `<button class="m-app" data-desk="3"><span class="mi">${SVG.mail}</span><span>Contact</span></button>`
   ];
-  grid.innerHTML = WIDGETS.photo() + WIDGETS.clock() + WIDGETS.cal() + WIDGETS.weather() + WIDGETS.rem() + WIDGETS.music() + apps.join("") + WIDGETS.pythe();
+  const head = `<div class="m-head"><small id="mHello"></small><h1>Daiwik Khedekar</h1></div>`;
+  const pg = (inner, h = "") => `<section class="m-page">${h}<div class="m-grid">${inner}</div></section>`;
+  pages.innerHTML = pg(WIDGETS.photo() + WIDGETS.clock() + WIDGETS.cal() + WIDGETS.weather(), head)
+    + pg(WIDGETS.rem() + WIDGETS.music() + apps.slice(0, 4).join(""))
+    + pg(apps.slice(4).join("") + WIDGETS.pythe());
+  const dots = $("#mDots"); dots.innerHTML = "<i></i><i></i><i></i>";
+  const setDot = () => { const i = Math.round(pages.scrollLeft / pages.clientWidth); [...dots.children].forEach((d, n) => d.classList.toggle("on", n === i)); };
+  pages.addEventListener("scroll", setDot, { passive: true }); setDot();
   $("#mDock").innerHTML = `<a class="m-app" href="/cv/Daiwik-Khedekar-CV.pdf" target="_blank" rel="noopener" aria-label="CV"><span class="mi mcv">${SVG.pdffile(40)}</span></a><a class="m-app" href="/design/" aria-label="Cool Design Stuff">${foldIcon("design")}</a>` + [["Pythe",SVG.pythe,"pythe"],["LinkedIn",SVG.linkedin,"linkedin"],["Instagram",SVG.instagram,"instagram"],["X",SVG.x,"x"]]
     .map(([l,ic,k]) => `<a class="m-app" href="${PROFILE.links[k]}" target="_blank" rel="noopener" aria-label="${l}"><span class="mi">${ic}</span></a>`).join("");
   $("#mHello").textContent = new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
-  grid.addEventListener("click", ev => {
+  pages.addEventListener("click", ev => {
     const f = ev.target.closest("[data-fold]"); if (f) return f.dataset.fold === "design" ? void (location.href = "/design/") : openMFolder(f.dataset.fold, f.querySelector(".mi"));
     const d = ev.target.closest("[data-desk]"); if (d) openSheet(DESK_FILES[+d.dataset.desk]);
   });
