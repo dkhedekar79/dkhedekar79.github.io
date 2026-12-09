@@ -1,6 +1,6 @@
 ---
 title: Design portfolio, Daiwik Khedekar
-description: Posters and brand design by Daiwik Khedekar for Black Box, Loops, Pythe, Railway, Lantern, Sona8, Archal, Litmus, Meteoric, Veeza, Covera, Quivly, Caution, Hop Aero, Roma, Ryhla, Tire Swing, T-SkiLL, Agent Relay and Audora. Graphic designer for companies since 14.
+description: Posters and brand design by Daiwik Khedekar for Black Box, Loops, Pythe, Railway, Lantern, Sona8, Archal, Litmus, Meteoric, Veeza, Covera, Quivly, Caution, Hop Aero, Roma, Ryhla, Tire Swing, T-SkiLL, Agent Relay, Audora, Orca Aerospace, Degla and twentyfour26. Graphic designer for companies since 14.
 slug: design
 image: img/design/black-box-try-cutting-a-link.jpg
 ---
@@ -234,5 +234,68 @@ a theatre curtain, just before it opens. audora audiobooks are performed by a fu
 ![Audora poster: hold it to your ear](/img/design/audora-hold-it-to-your-ear.jpg)
 
 a shell on wet sand. hold it to your ear and you hear the sea. stories you hear the world in. ear sits in a yellow block
+
+## forty people on the ground. or one onboard.
+<div class="meta">orca aerospace</div>
+
+![Orca Aerospace poster: forty people on the ground. or one onboard](/img/design/orca-one-onboard.jpg)
+
+apollo 9 mission control, a room full of people flying one spacecraft. orca puts the operator on the vehicle itself. onboard in red
+
+## out of range. still flying.
+<div class="meta">orca aerospace</div>
+
+![Orca Aerospace poster: out of range. still flying](/img/design/orca-out-of-range.jpg)
+
+hubble alone in the black, no ground station in sight. orca keeps flying when the link drops
+
+## orca won't wait.
+<div class="meta">orca aerospace</div>
+
+![Orca Aerospace poster: orca won't wait](/img/design/orca-next-pass.jpg)
+
+stars and the thin green rim of the earth from orbit. every decision waits for the next ground pass. orca doesn't
+
+## somewhere down there is a red jacket.
+<div class="meta">degla</div>
+
+![Degla poster: somewhere down there is a red jacket](/img/design/degla-red-jacket.jpg)
+
+a helicopter over endless smoky ridges. degla's drones search them from one spoken instruction. red jacket in orange
+
+## found.
+<div class="meta">degla</div>
+
+![Degla poster: found](/img/design/degla-found.jpg)
+
+miles of antarctic ice and one orange dot. ten square miles of white, then found
+
+## say it once.
+<div class="meta">degla</div>
+
+![Degla poster: say it once](/img/design/degla-say-it-once.jpg)
+
+a rescuer walking to the helicopter. with degla you say the mission once and it flies. once sits in an orange block
+
+## send cad. get metal.
+<div class="meta">twentyfour26</div>
+
+![twentyfour26 poster: send cad. get metal](/img/design/twentyfour26-get-metal.jpg)
+
+old lathe tool bits and a curl of swarf, numbered like a drawing. green duotone, metal in orange
+
+## measure twice. upload once.
+<div class="meta">twentyfour26</div>
+
+![twentyfour26 poster: measure twice. upload once](/img/design/twentyfour26-measure-twice.jpg)
+
+calipers on grey. the old rule, then the new one in an orange block
+
+## drop the step.
+<div class="meta">twentyfour26</div>
+
+![twentyfour26 poster: drop the step](/img/design/twentyfour26-drop-the-step.jpg)
+
+an old machine shop buried in swarf. the shop still looks like this, ordering from it doesn't
 
 -dk
