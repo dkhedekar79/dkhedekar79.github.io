@@ -1,0 +1,8 @@
+{
+ "version": 1,
+ "updated": "2026-12-19T12:00:00Z",
+ "feed": [
+  {"id": "welcome", "at": "2026-12-19T12:00:00Z", "kind": "note", "text": "Muse is not connected yet. Updates it adds will show here."}
+ ],
+ "ops": []
+}

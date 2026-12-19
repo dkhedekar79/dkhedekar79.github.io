@@ -252,7 +252,7 @@ function pPlanB(){
 }
 
 /* ---------- render + boot ---------- */
-const VIEWS={today:vToday,overview:vOverview,academics:vAcademics,gym:vGym,growth:vGrowth,admissions:vAdmissions,life:vLife,plans:vPlans};
+const VIEWS={muse:vMuse,today:vToday,overview:vOverview,academics:vAcademics,gym:vGym,growth:vGrowth,admissions:vAdmissions,life:vLife,plans:vPlans};
 function render(){
   const v=$('#view');
   $$('.tab').forEach(t=>{if(t.dataset.v===ui.tab)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
@@ -266,5 +266,5 @@ function route(){const h=location.hash.slice(1);ui.tab=VIEWS[h]?h:'today';render
 window.addEventListener('hashchange',route);
 document.addEventListener('DOMContentLoaded',()=>{
   $('#tabs').innerHTML=TABS.map(t=>'<button class="tab" data-act="tab" data-v="'+t[0]+'" style="--c:'+t[3]+'">'+ico(t[2])+t[1]+'</button>').join('');
-  loadLocal();route();initDb();
+  loadLocal();route();initDb().then(()=>museSync());setInterval(museSync,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)museSync()});
 });
