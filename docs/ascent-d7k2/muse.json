@@ -1,8 +1,19 @@
 {
  "version": 1,
- "updated": "2026-12-19T12:00:00Z",
+ "updated": "2026-12-19T12:15:20Z",
  "feed": [
-  {"id": "welcome", "at": "2026-12-19T12:00:00Z", "kind": "note", "text": "Muse is not connected yet. Updates it adds will show here."}
+  {
+   "id": "welcome",
+   "at": "2026-12-19T12:00:00Z",
+   "kind": "note",
+   "text": "Muse is not connected yet. Updates it adds will show here."
+  },
+  {
+   "id": "f-2026-12-19-connected",
+   "at": "2026-12-19T12:15:20Z",
+   "kind": "done",
+   "text": "Scarlett is connected to Ascent and ready to log updates."
+  }
  ],
  "ops": []
 }
