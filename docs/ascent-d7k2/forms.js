@@ -60,8 +60,10 @@ function wDelete(){const id=wd.id;for(const k in months){const i=(months[k].work
 function logMenu(){openModal('<h2>Log something</h2><p class="note">Everything saves to your account.</p><div class="logmenu">'+[['revision','Revision session','Subject, minutes, how'],['workout','Workout','Sets, reps, weights'],['checkin','Daily check-in','Sleep, mood, reading, Pythe'],['bodyweight','Bodyweight','Weigh-in'],['mockAdd','Mock or paper result','Grade and mark'],['metricAdd','Pythe numbers','Users and revenue'],['testAdd','Test score','TMUA, TARA, SAT'],['goalAdd','New goal','With a due date']].map(x=>'<button data-act="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>').join('')+'</div>')}
 
 /* ---------- actions ---------- */
-const FREE=new Set(['tab','tabGo','ovRange','splitR','calNav','selSub','subTab','selExGo','sub','admTest','admF','planSub','roadHide','closeModal','exitDemo','startFresh','keepDemo']);
+const FREE=new Set(['todayNav','tab','tabGo','ovRange','splitR','calNav','selSub','subTab','selExGo','sub','admTest','admF','planSub','roadHide','closeModal','exitDemo','startFresh','keepDemo']);
 const acts={
+  todayNav:a=>{const v=+a.dataset.v;ui.todayOff=v===0?0:(ui.todayOff||0)+v;render()},
+  todayGym:a=>{closeModal();openWorkout();acts.wTemplate({dataset:{v:a.dataset.v}})},
   tab:a=>{location.hash=a.dataset.v},tabGo:a=>{location.hash=a.dataset.v},
   ovRange:a=>{ui.ovRange=+a.dataset.v;render()},splitR:a=>{ui.split=+a.dataset.v;render()},
   calNav:a=>{const w=a.dataset.w,p=ui[w].split('-').map(Number),d=new Date(p[0],p[1]-1+ +a.dataset.v,1);ui[w]=d.getFullYear()+'-'+pad(d.getMonth()+1);render()},

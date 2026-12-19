@@ -1,6 +1,6 @@
 'use strict';
-const ui={tab:'overview',sub:{growth:'reading'},ovRange:30,split:30,calOv:today().slice(0,7),calGym:today().slice(0,7),selSub:null,subTab:'mocks',selEx:null,admTest:'TMUA',admF:'all',plan:'road',roadF:'all',roadHide:true};
-const TABS=[['overview','Overview','grid','#a9b8ff'],['academics','Academics','cap','#c8aef5'],['gym','Gym','dumb','#63d5f5'],['growth','Growth','rocket','#f5d77a'],['admissions','Admissions','flag','#f59bd0'],['life','Life','heart','#7be3a6'],['plans','Plans','map','#ffa76a']];
+const ui={tab:'today',todayOff:0,sub:{growth:'reading'},ovRange:30,split:30,calOv:today().slice(0,7),calGym:today().slice(0,7),selSub:null,subTab:'mocks',selEx:null,admTest:'TMUA',admF:'all',plan:'road',roadF:'all',roadHide:true};
+const TABS=[['today','Today','bolt','#ff7a8a'],['overview','Overview','grid','#a9b8ff'],['academics','Academics','cap','#c8aef5'],['gym','Gym','dumb','#63d5f5'],['growth','Growth','rocket','#f5d77a'],['admissions','Admissions','flag','#f59bd0'],['life','Life','heart','#7be3a6'],['plans','Plans','map','#ffa76a']];
 const card=(c,i)=>'<section class="card '+c+'">'+i+'</section>';
 const head=(ic,col,t,r)=>'<div class="ch"><span class="chi" style="--c:'+col+'">'+ico(ic)+'</span><h3>'+t+'</h3><span class="sp2"></span>'+(r||'')+'</div>';
 const seg=(act,opts,cur,extra)=>'<div class="seg">'+opts.map(o=>'<button data-act="'+act+'" data-v="'+o[0]+'" '+(extra||'')+' class="'+(String(o[0])===String(cur)?'on':'')+'">'+o[1]+'</button>').join('')+'</div>';
@@ -252,7 +252,7 @@ function pPlanB(){
 }
 
 /* ---------- render + boot ---------- */
-const VIEWS={overview:vOverview,academics:vAcademics,gym:vGym,growth:vGrowth,admissions:vAdmissions,life:vLife,plans:vPlans};
+const VIEWS={today:vToday,overview:vOverview,academics:vAcademics,gym:vGym,growth:vGrowth,admissions:vAdmissions,life:vLife,plans:vPlans};
 function render(){
   const v=$('#view');
   $$('.tab').forEach(t=>{if(t.dataset.v===ui.tab)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
@@ -262,7 +262,7 @@ function render(){
   const n=$('#who');if(n)n.textContent=core.settings.name;const av=$('#av');if(av)av.textContent=(core.settings.name||'D')[0].toUpperCase();
   mountCharts();
 }
-function route(){const h=location.hash.slice(1);ui.tab=VIEWS[h]?h:'overview';render()}
+function route(){const h=location.hash.slice(1);ui.tab=VIEWS[h]?h:'today';render()}
 window.addEventListener('hashchange',route);
 document.addEventListener('DOMContentLoaded',()=>{
   $('#tabs').innerHTML=TABS.map(t=>'<button class="tab" data-act="tab" data-v="'+t[0]+'" style="--c:'+t[3]+'">'+ico(t[2])+t[1]+'</button>').join('');

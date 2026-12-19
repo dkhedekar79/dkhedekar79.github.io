@@ -223,3 +223,14 @@ button.row:hover{background:#212127}
   .two,.fg,.logmenu{grid-template-columns:1fr}.rows.two{grid-template-columns:1fr}
   .cal{min-height:16em}
 }
+
+.tl{display:flex;flex-direction:column;gap:.5em}
+.ti{display:grid;grid-template-columns:3.8em 2.5em minmax(0,1fr) 1.8em;gap:.8em;align-items:center;padding:.6em .8em;border:1px solid var(--line);border-radius:1em;background:#0d0d10;text-align:left;width:100%;color:inherit;font:inherit;cursor:pointer}
+.ti:hover{border-color:#34343d}
+.ti .tm{font-size:.74em;color:var(--mute);font-variant-numeric:tabular-nums;line-height:1.25}.ti .tm b{display:block;color:#fff;font-weight:500;font-size:1.25em}
+.ti .chi{width:2.5em;height:2.5em;border-radius:.85em}
+.ti .tx b{display:block;font-weight:500;font-size:.94em}.ti .tx span{display:block;color:var(--mute);font-size:.78em;margin-top:.1em;line-height:1.35}
+.ti.done{opacity:.5}.ti.done .tx b{text-decoration:line-through}
+.ti .st{width:1.7em;height:1.7em;border-radius:50%;border:1.5px solid #3a3a44;display:grid;place-items:center}.ti.done .st{background:var(--gr);border-color:var(--gr);color:#000}.ti .st .ic{width:1em;height:1em}
+.ti.now{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.tstat{font-size:.85em;color:var(--mute)}.tstat b{color:#fff;font-weight:500}
