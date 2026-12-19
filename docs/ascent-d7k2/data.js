@@ -1,21 +1,20 @@
 'use strict';
 /* ---------- reference data ---------- */
-const EX=[['Bench Press','Chest'],['Incline Dumbbell Press','Chest'],['Dips','Chest'],['Push Ups','Chest'],['Cable Fly','Chest'],
+const EX=[['Bench Press','Chest'],['Incline Smith Chest Press','Chest'],['Pec Deck','Chest'],['Incline Dumbbell Press','Chest'],['Dips','Chest'],['Push Ups','Chest'],['Cable Fly','Chest'],
 ['Deadlift','Back'],['Barbell Row','Back'],['Pull Ups','Back'],['Lat Pulldown','Back'],['Seated Cable Row','Back'],
-['Overhead Press','Shoulders'],['Lateral Raise','Shoulders'],['Face Pull','Shoulders'],['Rear Delt Fly','Shoulders'],
-['Squat','Legs'],['Romanian Deadlift','Legs'],['Leg Press','Legs'],['Lunges','Legs'],['Leg Curl','Legs'],['Leg Extension','Legs'],['Calf Raise','Legs'],['Hip Thrust','Legs'],
-['Barbell Curl','Arms'],['Hammer Curl','Arms'],['Tricep Pushdown','Arms'],['Skull Crusher','Arms'],
+['Overhead Press','Shoulders'],['Shoulder Press','Shoulders'],['Cable Lateral Raise','Shoulders'],['Lateral Raise','Shoulders'],['Face Pull','Shoulders'],['Rear Delt Fly','Shoulders'],
+['Squat','Legs'],['Romanian Deadlift','Legs'],['Leg Press','Legs'],['Lunges','Legs'],['Leg Curl','Legs'],['Leg Extension','Legs'],['Hamstring Curl','Legs'],['Adductor Machine','Legs'],['Calf Raise','Legs'],['Hip Thrust','Legs'],
+['Barbell Curl','Arms'],['Cable Bicep Curl','Arms'],['Tricep Overhead Extension','Arms'],['Hammer Curl','Arms'],['Tricep Pushdown','Arms'],['Skull Crusher','Arms'],
 ['Plank','Core'],['Hanging Leg Raise','Core'],['Cable Crunch','Core']];
 const EXG=Object.fromEntries(EX);
 const GROUPS=['Chest','Back','Shoulders','Legs','Arms','Core'];
 const GCOL={Chest:'#c8aef5',Back:'#63d5f5',Shoulders:'#f5d77a',Legs:'#7be3a6',Arms:'#f59bd0',Core:'#ffa76a',Other:'#8fa6ff'};
-const TEMPLATES={Push:['Bench Press','Overhead Press','Incline Dumbbell Press','Lateral Raise','Tricep Pushdown'],
-Pull:['Deadlift','Pull Ups','Barbell Row','Face Pull','Barbell Curl'],
-Legs:['Squat','Romanian Deadlift','Leg Press','Leg Curl','Calf Raise'],
-Upper:['Bench Press','Barbell Row','Overhead Press','Lat Pulldown','Barbell Curl','Tricep Pushdown'],
-Lower:['Squat','Romanian Deadlift','Lunges','Leg Curl','Calf Raise','Plank'],
-'Full body':['Squat','Bench Press','Barbell Row','Overhead Press','Plank']};
-const WTYPES=['Push','Pull','Legs','Upper','Lower','Full body','Cardio','Sport','Other'];
+const TEMPLATES={Push:['Shoulder Press','Incline Smith Chest Press','Pec Deck','Cable Lateral Raise','Tricep Pushdown','Tricep Overhead Extension'],
+Pull:['Lat Pulldown','Seated Cable Row','Cable Bicep Curl'],
+Legs:['Leg Press','Leg Extension','Hamstring Curl','Adductor Machine'],
+'Chest & Back':['Incline Smith Chest Press','Pec Deck','Lat Pulldown','Seated Cable Row'],
+'Shoulders & Arms':['Shoulder Press','Cable Lateral Raise','Tricep Pushdown','Tricep Overhead Extension','Cable Bicep Curl']};
+const WTYPES=['Push','Pull','Legs','Chest & Back','Shoulders & Arms','Cardio','Sport','Other'];
 const WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const STAGES=['Brainstorm','Outline','Draft 1','Draft 2','Polished','Reviewed'];
 const BODYWEIGHT_EX=new Set(['Pull Ups','Dips','Push Ups','Plank','Hanging Leg Raise']);
@@ -25,7 +24,7 @@ function defaults(){
   const id=uid;
   return{v:2,touched:false,
     settings:{name:'Daiwik',start:'2026-09-01',gcseStart:'2027-05-11',gcseEnd:'2027-06-18',results:'2027-08-19',oxford:'2028-10-15',harvard:'2028-11-01',lse:'2029-01-14',
-      sleepTarget:8,gymTarget:4,studyWeek:10,readYear:8,tmua:7.5,tara:7,sat:1520},
+      sleepTarget:8,gymTarget:5,studyWeek:10,readYear:8,tmua:7.5,tara:7,sat:1520},
     subjects:SUBJECTS.map(([name,board,tp])=>({id:id(),name,board,target:9,pred:null,mocks:[],topics:tp.map(t=>({id:id(),t,s:0}))})),
     habits:[{id:'h1',name:'20 min flashcards'},{id:'h2',name:'Revision sessions done'},{id:'h3',name:'Trained or moved'},{id:'h4',name:'Read 30 min'},{id:'h5',name:'Worked on Pythe'},{id:'h6',name:'In bed by 22:30'},{id:'h7',name:'Planned tomorrow'}],
     books:[['Economics: The User\'s Guide','Ha-Joon Chang','Economics',352,'Y11 start. Introduces the schools of thought.'],['The Undercover Economist','Tim Harford','Economics',272,'Y11 start. Economic intuition in everyday markets.'],['Freakonomics','Levitt and Dubner','Economics',320,'Y11. Read it to critique the causal claims.'],['Good Economics for Hard Times','Banerjee and Duflo','Economics',432,'Summer 2027. Migration, trade and growth with evidence.'],['Thinking, Fast and Slow','Daniel Kahneman','Psychology',499,'Summer 2027. Behavioural economics and management.'],['The Power of Creative Destruction','Aghion, Antonin and Bunel','Economics',0,'Y12. Innovation and growth, ties to Pythe.'],['Capitalism and Freedom','Milton Friedman','Economics',0,'Y12. Read it to argue against.'],['Power and Progress','Acemoglu and Johnson','Economics',0,'Y12. Who gains from technology?'],['The Innovator\'s Dilemma','Clayton Christensen','Business',0,'Y12. The management half of E&M.'],['Mostly Harmless Econometrics','Angrist and Pischke','Maths',0,'Y12 stretch. First chapters to design the research project.']].map(([title,author,cat,pages,notes])=>({id:id(),title,author,cat,pages,status:'to-read',read:0,rating:0,done:'',notes})),
@@ -211,7 +210,7 @@ function genDemo(){
     if(i%7===0){bw+=R()*.5-.15;c.bodyweight.push({id:uid(),date:k,kg:r1(bw)})}
     const wk=[0,2,4,6].indexOf(wd);
     if(wk>=0&&R()<.88){
-      const ty=['Push','Pull','Legs','Upper'][wk],prog=(70-i)*.14,base={'Bench Press':47.5,'Overhead Press':30,'Incline Dumbbell Press':20,'Deadlift':80,'Barbell Row':45,'Squat':65,'Romanian Deadlift':60,'Leg Press':110,'Barbell Curl':25,'Lat Pulldown':45,'Pull Ups':0,'Lateral Raise':8,'Tricep Pushdown':25,'Face Pull':20,'Leg Curl':35,'Calf Raise':50};
+      const ty=['Push','Pull','Legs','Shoulders & Arms'][wk],prog=(70-i)*.14,base={'Shoulder Press':25,'Incline Smith Chest Press':40,'Pec Deck':45,'Cable Lateral Raise':7.5,'Tricep Overhead Extension':22.5,'Seated Cable Row':45,'Cable Bicep Curl':20,'Leg Extension':45,'Hamstring Curl':35,'Adductor Machine':50,'Bench Press':47.5,'Overhead Press':30,'Incline Dumbbell Press':20,'Deadlift':80,'Barbell Row':45,'Squat':65,'Romanian Deadlift':60,'Leg Press':110,'Barbell Curl':25,'Lat Pulldown':45,'Pull Ups':0,'Lateral Raise':8,'Tricep Pushdown':25,'Face Pull':20,'Leg Curl':35,'Calf Raise':50};
       mo.workouts.push({id:uid(),date:k,name:ty+' day',type:ty,dur:50+Math.round(R()*30),rpe:7,notes:'',ex:TEMPLATES[ty].map(n=>({n,sets:[0,1,2].map(()=>({w:base[n]===0?0:Math.round((base[n]+prog*(base[n]/60))/2.5)*2.5,r:Math.round(6+R()*4)}))}))});
     }
   }

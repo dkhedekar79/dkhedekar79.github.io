@@ -234,3 +234,10 @@ button.row:hover{background:#212127}
 .ti .st{width:1.7em;height:1.7em;border-radius:50%;border:1.5px solid #3a3a44;display:grid;place-items:center}.ti.done .st{background:var(--gr);border-color:var(--gr);color:#000}.ti .st .ic{width:1em;height:1em}
 .ti.now{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
 .tstat{font-size:.85em;color:var(--mute)}.tstat b{color:#fff;font-weight:500}
+
+.lifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:.8em;height:100%;align-content:stretch;grid-auto-rows:minmax(10em,1fr)}
+.lc{background:#0d0d10;border:1px solid var(--line);border-radius:1.1em;padding:.8em .9em;display:flex;flex-direction:column;gap:.4em;text-align:left;color:inherit;font:inherit;cursor:pointer;min-height:0;min-width:0}
+.lc:hover{border-color:var(--c)}
+.lc .nm{display:flex;justify-content:space-between;align-items:center;gap:.5em;font-size:.9em}.lc .nm b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc .gr{font-size:1.9em;font-weight:500;letter-spacing:-.02em}.lc .gr small{font-size:.38em;color:var(--mute);margin-left:.3em;font-weight:400}
+.lc .cb{flex:1;min-height:0}

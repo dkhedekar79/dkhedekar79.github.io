@@ -2,8 +2,8 @@
 /* ---------- TODAY: exact plan for one day ---------- */
 const hhmm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 const toMin=s=>{const p=s.split(':');return +p[0]*60+ +p[1]};
-const GYM_SPLIT={2:{0:'Upper',3:'Lower'},3:{0:'Push',2:'Pull',5:'Legs'},4:{0:'Push',1:'Pull',3:'Legs',5:'Upper'},5:{0:'Push',1:'Pull',2:'Legs',4:'Upper',5:'Lower'},6:{0:'Push',1:'Pull',2:'Legs',3:'Push',4:'Pull',5:'Legs'}};
-const HEAVY=['Squat','Deadlift','Romanian Deadlift','Leg Press','Barbell Row'];
+const GYM_SPLIT={2:{0:'Push',3:'Legs'},3:{0:'Push',2:'Pull',4:'Legs'},4:{0:'Push',1:'Pull',3:'Legs',5:'Shoulders & Arms'},5:{0:'Push',1:'Pull',2:'Legs',4:'Chest & Back',5:'Shoulders & Arms'},6:{0:'Push',1:'Pull',2:'Legs',3:'Chest & Back',4:'Shoulders & Arms',5:'Legs'}};
+const HEAVY=['Leg Press'];
 function dowOf(k){return(pd(k).getDay()+6)%7}
 function periodOf(k){return REV_PERIODS.find(p=>k>=p[1]&&k<=p[2])||null}
 function sessionCounts(k){

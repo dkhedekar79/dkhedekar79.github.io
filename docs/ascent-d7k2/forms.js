@@ -60,7 +60,7 @@ function wDelete(){const id=wd.id;for(const k in months){const i=(months[k].work
 function logMenu(){openModal('<h2>Log something</h2><p class="note">Everything saves to your account.</p><div class="logmenu">'+[['revision','Revision session','Subject, minutes, how'],['workout','Workout','Sets, reps, weights'],['checkin','Daily check-in','Sleep, mood, reading, Pythe'],['bodyweight','Bodyweight','Weigh-in'],['mockAdd','Mock or paper result','Grade and mark'],['metricAdd','Pythe numbers','Users and revenue'],['testAdd','Test score','TMUA, TARA, SAT'],['goalAdd','New goal','With a due date']].map(x=>'<button data-act="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>').join('')+'</div>')}
 
 /* ---------- actions ---------- */
-const FREE=new Set(['museSync','museSetup','todayNav','tab','tabGo','ovRange','splitR','calNav','selSub','subTab','selExGo','sub','admTest','admF','planSub','roadHide','closeModal','exitDemo','startFresh','keepDemo']);
+const FREE=new Set(['gymView','museSync','museSetup','todayNav','tab','tabGo','ovRange','splitR','calNav','selSub','subTab','selExGo','sub','admTest','admF','planSub','roadHide','closeModal','exitDemo','startFresh','keepDemo']);
 const acts={
   museSync:()=>museSync(true),museSetup:()=>copyText(museSetup(),ok=>{const e=$('#museok2');if(e)e.textContent=ok?'Copied. Paste it into Muse.':'Could not copy. Select the text in your browser and copy it.'}),
   todayNav:a=>{const v=+a.dataset.v;ui.todayOff=v===0?0:(ui.todayOff||0)+v;render()},
@@ -68,7 +68,7 @@ const acts={
   tab:a=>{location.hash=a.dataset.v},tabGo:a=>{location.hash=a.dataset.v},
   ovRange:a=>{ui.ovRange=+a.dataset.v;render()},splitR:a=>{ui.split=+a.dataset.v;render()},
   calNav:a=>{const w=a.dataset.w,p=ui[w].split('-').map(Number),d=new Date(p[0],p[1]-1+ +a.dataset.v,1);ui[w]=d.getFullYear()+'-'+pad(d.getMonth()+1);render()},
-  selSub:a=>{ui.selSub=a.dataset.id;render()},selExGo:a=>{ui.selEx=a.dataset.v;location.hash='gym';render()},
+  selSub:a=>{ui.selSub=a.dataset.id;render()},selExGo:a=>{ui.selEx=a.dataset.v;ui.gymView='ov';location.hash='gym';render()},gymView:a=>{ui.gymView=a.dataset.v;render()},
   sub:a=>{ui.sub[a.dataset.g]=a.dataset.v;render()},admTest:a=>{ui.admTest=a.dataset.v;render()},admF:a=>{ui.admF=ui.admF===a.dataset.v?'all':a.dataset.v;render()},
   closeModal:()=>{closeModal();wd=null},
   exitDemo:()=>{openModal('<h2>Start with your own data?</h2><p class="note">The example numbers disappear and every chart starts empty. Your subjects, goals, books, deadlines and checklist stay.</p><div class="acts"><button class="btn ghost" data-act="keepDemo">Keep exploring</button><button class="btn" data-act="startFresh">Start fresh</button></div>')},
