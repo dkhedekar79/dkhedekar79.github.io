@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-21T11:23:41Z",
+ "updated": "2026-12-21T11:25:28Z",
  "feed": [
   {
    "id": "welcome",
@@ -61,6 +61,12 @@
    "at": "2026-12-21T11:23:41Z",
    "kind": "done",
    "text": "Daiwik completed his flashcards."
+  },
+  {
+   "id": "f-2026-12-21-linkedin-invitations",
+   "at": "2026-12-21T11:25:28Z",
+   "kind": "done",
+   "text": "Scarlett withdrew 63 long-running LinkedIn sent invitations and accepted the top 10 received invitations."
   }
  ],
  "ops": [
