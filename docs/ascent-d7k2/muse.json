@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-21T11:05:33Z",
+ "updated": "2026-12-21T11:16:39Z",
  "feed": [
   {
    "id": "welcome",
@@ -49,6 +49,12 @@
    "at": "2026-12-21T11:05:33Z",
    "kind": "done",
    "text": "Scarlett posted the Bodi People's Choice vote link on LinkedIn."
+  },
+  {
+   "id": "f-2026-12-21-linkedin-bodi-repost",
+   "at": "2026-12-21T11:16:39Z",
+   "kind": "done",
+   "text": "Scarlett reposted Bodi on LinkedIn with the landing page image and tagged Ajitesh Rawat."
   }
  ],
  "ops": []
