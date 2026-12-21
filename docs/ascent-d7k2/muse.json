@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-21T11:16:39Z",
+ "updated": "2026-12-21T11:23:41Z",
  "feed": [
   {
    "id": "welcome",
@@ -55,7 +55,20 @@
    "at": "2026-12-21T11:16:39Z",
    "kind": "done",
    "text": "Scarlett reposted Bodi on LinkedIn with the landing page image and tagged Ajitesh Rawat."
+  },
+  {
+   "id": "f-2026-12-21-flashcards",
+   "at": "2026-12-21T11:23:41Z",
+   "kind": "done",
+   "text": "Daiwik completed his flashcards."
   }
  ],
- "ops": []
+ "ops": [
+  {
+   "id": "o-2026-12-21-flashcards",
+   "op": "habit",
+   "date": "2026-12-21",
+   "habit": "20 min flashcards"
+  }
+ ]
 }
