@@ -1,6 +1,6 @@
 ---
 title: Design portfolio, Daiwik Khedekar
-description: Posters and brand design by Daiwik Khedekar for Black Box, Loops, Pythe, Railway, Lantern, Sona8, Archal, Litmus, Meteoric, Veeza, Covera, Quivly, Caution, Hop Aero, Roma, Ryhla, Tire Swing, T-SkiLL, Agent Relay, Audora, Orca Aerospace, Degla and twentyfour26. Graphic designer for companies since 14.
+description: Posters and brand design by Daiwik Khedekar for Black Box, Loops, Pythe, Railway, Lantern, Sona8, Archal, Litmus, Meteoric, Veeza, Covera, Quivly, Caution, Hop Aero, Roma, Ryhla, Tire Swing, T-SkiLL, Agent Relay, Audora, Orca Aerospace, Degla, twentyfour26 and Bodi. Graphic designer for companies since 14.
 slug: design
 image: img/design/black-box-try-cutting-a-link.jpg
 ---
@@ -297,5 +297,40 @@ calipers on grey. the old rule, then the new one in an orange block
 ![twentyfour26 poster: drop the step](/img/design/twentyfour26-drop-the-step.jpg)
 
 an old machine shop buried in swarf. the shop still looks like this, ordering from it doesn't
+
+## text bodi. lock in.
+<div class="meta">bodi · disrupt it · a4 print</div>
+
+![Bodi poster: text bodi. lock in](/img/design/bodi-text-bodi-lock-in.jpg)
+
+a closed bedroom door in the dark. notifications pile up outside it like floodwater, warm light under the door where someone is working. navy duotone, amber light
+
+## one lane. no distractions.
+<div class="meta">bodi · disrupt it · a4 print</div>
+
+![Bodi poster: one lane. no distractions](/img/design/bodi-one-lane.jpg)
+
+a running track from above. every lane is blocked by app tiles except one red lane with a single runner. bodi is painted on its start line
+
+## it already knows.
+<div class="meta">bodi · disrupt it · a4 print</div>
+
+![Bodi poster: it already knows](/img/design/bodi-it-already-knows.jpg)
+
+a laptop at night under a constellation: gcses, pythe, gym, deadlines, ideas. one orange star, bodi, connects them all
+
+## drowning in tabs?
+<div class="meta">bodi · disrupt it · a4 print</div>
+
+![Bodi poster: drowning in tabs](/img/design/bodi-drowning-in-tabs.jpg)
+
+an aerial flood in teal halftone, browser tabs floating on the water, one small dry island in the middle
+
+## attention is the industry.
+<div class="meta">bodi · disrupt it · a4 print</div>
+
+![Bodi poster: attention is the industry](/img/design/bodi-attention-is-the-industry.jpg)
+
+a closed-down london corner shop in black halftone. one sign painted orange: focus, open
 
 -dk
