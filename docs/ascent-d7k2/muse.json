@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-21T10:35:35Z",
+ "updated": "2026-12-21T10:38:08Z",
  "feed": [
   {
    "id": "welcome",
@@ -31,6 +31,12 @@
    "at": "2026-12-21T10:35:35Z",
    "kind": "done",
    "text": "Scarlett set up a scout for high-level hackathons and career opportunities."
+  },
+  {
+   "id": "f-2026-12-21-shipmas-london",
+   "at": "2026-12-21T10:38:08Z",
+   "kind": "done",
+   "text": "Daiwik won the Best in London prize at Merry Shipmas and is awaiting his award."
   }
  ],
  "ops": []
