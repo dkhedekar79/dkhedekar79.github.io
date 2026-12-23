@@ -50,3 +50,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://daiwikkhedekar.me/sitemap.xml
+Sitemap: https://daiwikkhedekar.me/bodi/sitemap.xml

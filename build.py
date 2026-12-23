@@ -536,7 +536,7 @@ def build():
 
     bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-Web", "anthropic-ai",
             "PerplexityBot", "Google-Extended", "Applebot", "Applebot-Extended", "CCBot", "DuckDuckBot", "YouBot", "cohere-ai"]
-    write("robots.txt", "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    write("robots.txt", "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/bodi/sitemap.xml\n")
 
     llms = [f"# Daiwik Khedekar", "", f"> {SUMMARY}", "",
             "Daiwik Khedekar (also written as Daiwik, or dk) is the CEO and co-founder of Pythe (https://www.pythe.app), "
